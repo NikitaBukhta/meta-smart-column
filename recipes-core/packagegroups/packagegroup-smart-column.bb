@@ -5,5 +5,6 @@ RDEPENDS:${PN} = " \
     smart-column-platform \
     pipewire \
     pipewire-tools \
-    alsa-utils \
+    whisper-model-tiny-q5-1 \
+    whisper-model-silero-vad \
 "

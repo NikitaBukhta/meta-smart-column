@@ -16,18 +16,37 @@ builds only with access to it. Otherwise use the prebuilt release artifacts.
 
 | Path | What it is |
 |------|------------|
-| `recipes-core/images/smart-column-image.bb` | The image: `core-image-minimal` plus the SmartColumn stack; the SDK ships `whisper-lib-dev` |
-| `recipes-core/packagegroups/packagegroup-smart-column.bb` | Packages that make up the stack |
-| `recipes-core/smart-column-platform/` | Main application, started by systemd (`smart-column-platform.service`) |
+| `recipes-core/images/smart-column-image.bb` | The image: `core-image-minimal` plus the SmartColumn stack; the SDK ships `whisper-lib-dev` and `spdlog-dev` |
+| `recipes-core/packagegroups/packagegroup-smart-column.bb` | Packages that make up the stack, the pipewire sound server among them |
+| `recipes-core/smart-column-platform/` | Main application: the `sm-*` daemons, started by systemd |
 | `recipes-support/whisper-lib/` | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) speech recognition library |
-| `conf/fragments/rpi4-64.conf` | Fragment selecting the Raspberry Pi 4 (64-bit) |
-| `conf/machine/qemu-rpi4-64.conf` | QEMU arm64 tuned for the Raspberry Pi 4 CPU, so both share packages and sstate |
+| `recipes-multimedia/pipewire/` | pipewire without camera support; points system services to the system-wide pipewire |
+| `recipes-multimedia/wireplumber/` | Enables the system-wide wireplumber session manager |
+| `recipes-devtools/qemu/` | Lets the build's QEMU find pipewire's plugins, for its sound card; a host tool, not in the image |
+| `conf/fragments/rpi4-64.conf` | Fragment selecting the Raspberry Pi 4 (64-bit), with its 3.5 mm audio jack on |
+| `conf/fragments/audio.conf` | Fragment adding each machine's sound drivers; SmartColumn enables it for every machine |
+| `conf/machine/qemu-rpi4-64.conf` | QEMU arm64 tuned for the Raspberry Pi 4 CPU, so both share packages and sstate; its sound card plays through the host's pipewire |
+
+## Audio
+
+pipewire and wireplumber run system-wide as the `pipewire` user, with the
+socket in `/run/pipewire`. The `sm-*` daemons find it through
+`PIPEWIRE_RUNTIME_DIR`, which systemd gives every service. A login shell
+doesn't get it, so export it before using the tools by hand:
+
+```bash
+export PIPEWIRE_RUNTIME_DIR=/run/pipewire
+wpctl status
+```
 
 ## Dependencies
 
 Yocto release `wrynose`:
 
 - [openembedded-core](https://git.openembedded.org/openembedded-core)
+- [meta-openembedded](https://git.openembedded.org/meta-openembedded):
+  `meta-oe` (spdlog), `meta-multimedia` (pipewire, wireplumber) and
+  `meta-python`, which `meta-multimedia` needs
 - [meta-raspberrypi](https://git.yoctoproject.org/meta-raspberrypi) — for the Raspberry Pi 4 only
 
 ## Update recipe revisions
