@@ -26,6 +26,7 @@ builds only with access to it. Otherwise use the prebuilt release artifacts.
 | `conf/fragments/rpi4-64.conf` | Fragment selecting the Raspberry Pi 4 (64-bit), with its 3.5 mm audio jack on |
 | `conf/fragments/audio.conf` | Fragment adding each machine's sound drivers; SmartColumn enables it for every machine |
 | `conf/machine/qemu-rpi4-64.conf` | QEMU arm64 tuned for the Raspberry Pi 4 CPU, so both share packages and sstate; its sound card plays through the host's pipewire |
+| `conf/machine/qemu-x86-64.conf` | qemux86-64 under its own name (oe-core's file of the same name would shadow it), with 2 GB of RAM and a sound card through the host's pipewire |
 
 ## Audio
 
