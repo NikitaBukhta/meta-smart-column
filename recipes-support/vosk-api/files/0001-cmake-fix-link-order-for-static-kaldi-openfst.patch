@@ -1,0 +1,32 @@
+From 6df030be18c99de8ae0c9f52e5406c156256b042 Mon Sep 17 00:00:00 2001
+From: OpenEmbedded <oe.patch@oe>
+Date: Tue, 29 Dec 2026 12:49:08 +0000
+Subject: [PATCH] cmake: fix link order for static kaldi/openfst
+
+From: meta-smart-column
+
+kaldi and openfst are built as static archives:
+ - fstngram needs symbols from fst, so fst must follow it;
+ - kaldi's exported targets list openblas before kaldi-matrix, so with
+   -Wl,--as-needed libopenblas.so is dropped before anything references
+   it and libvosk.so ends up with unresolved cblas_* symbols. List it
+   last so it is linked after all kaldi archives.
+
+Upstream-Status: Inappropriate [oe specific]
+---
+ CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b754f1e..8989c56 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -14,7 +14,7 @@ add_library(vosk
+ )
+ 
+ find_package(kaldi REQUIRED)
+-target_link_libraries(vosk PUBLIC kaldi-base kaldi-online2 kaldi-rnnlm fstngram)
++target_link_libraries(vosk PUBLIC kaldi-base kaldi-online2 kaldi-rnnlm fstngram fst openblas)
+ 
+ include(GNUInstallDirs)
+ install(TARGETS vosk DESTINATION ${CMAKE_INSTALL_LIBDIR})

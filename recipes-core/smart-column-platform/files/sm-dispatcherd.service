@@ -3,6 +3,7 @@ Description=A task distribution daemon for services to efficiently manage resour
 
 [Service]
 ExecStart=/usr/bin/sm-dispatcherd
+#ExecStart=/usr/bin/gdbserver :2345 /usr/bin/sm-dispatcherd
 Restart=on-failure
 
 [Install]
