@@ -25,7 +25,7 @@ SRC_URI = "git://git@github.com/NikitaBukhta/smart-column-platform.git;protocol=
 
 # Modify these as desired
 PV = "1.0+git"
-SRCREV = "cd48588ae7558290b4cbc979641c5299c1a5992a"
+SRCREV = "57a5873bfefcd2a4fbba7619a9889c6556b057fc"
 
 inherit cmake systemd pkgconfig
 
@@ -35,7 +35,7 @@ inherit cmake systemd pkgconfig
 
 # Specify any options you want to pass to cmake using EXTRA_OECMAKE:
 EXTRA_OECMAKE = ""
-DEPENDS += " whisper-lib spdlog pipewire"
+DEPENDS += " whisper-lib spdlog pipewire vosk-api"
 
 # Systemd service file for smart-column-platform
 SYSTEMD_SERVICE:${PN} = "${@' '.join(d + '.service' for d in d.getVar('SM_DAEMONS').split())}"

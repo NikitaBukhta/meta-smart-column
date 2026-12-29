@@ -4,6 +4,7 @@ After=sm-dispatcherd.service
 
 [Service]
 ExecStart=/usr/bin/sm-ttsd
+#ExecStart=/usr/bin/gdbserver :2345 /usr/bin/sm-ttsd
 Restart=on-failure
 
 [Install]
